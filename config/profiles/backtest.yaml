@@ -1,0 +1,47 @@
+# Backtest Profile
+# =================
+# For evaluating forecast accuracy on historical data.
+# Uses point-in-time filtering to prevent lookahead bias.
+
+backtest:
+  enabled: true
+  resolved_only: true
+  # Set cutoff_date when running: --override "backtest.cutoff_date=2024-01-15"
+
+llm:
+  cache_enabled: true  # Important: cache reduces costs during backtests
+  temperature: 0.5     # Lower temperature for reproducibility
+
+agents:
+  num_agents: 10
+  max_steps: 6
+
+supervisor:
+  enabled: true
+  max_queries: 3
+  confidence_threshold: high
+
+aggregation:
+  method: neyman
+  neyman_correlation: 0.3
+
+calibration:
+  method: platt
+  use_model_specific: true
+
+search:
+  cache_enabled: true
+  max_results: 6
+
+logging:
+  level: INFO
+  format: json
+  file: ./var/backtest.log
+
+# Focus on resolved markets for evaluation
+markets:
+  filters:
+    platforms:
+      - manifold
+  pull_limit: 500
+  forecast_limit: 100

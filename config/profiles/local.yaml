@@ -1,0 +1,82 @@
+# Local Profile
+# ==============
+# Use local LLM via Ollama for cost-free inference.
+#
+# Setup with Docker:
+#   docker compose up -d ollama
+#   docker compose exec ollama ollama pull deepseek-r1:14b
+#   uv run aia forecast --profile local
+#
+# Or native install:
+#   curl -fsSL https://ollama.ai/install.sh | sh
+#   ollama pull deepseek-r1:14b
+#   ollama serve
+
+llm:
+  provider: ollama
+  temperature: 0.5
+  max_tokens: 1500
+  cache_enabled: true
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen3:32b  # Upgraded from qwen2.5:32b on 2026-05-03 after overnight
+                      # sweep showed mean |Δ from market| of 21pp on 5 priced
+                      # markets — within 2pp of Sonnet+new at $0/day.
+                      # Q4_K_M, ~20GB on disk, fits 24GB 3090 with headroom.
+    timeout: 3600  # 1h/agent. qwen3:32b with thinking ON runs 30-50 min/agent
+                   # on threshold/distribution questions. Sweep ran 8 markets
+                   # in 5h51m (mean 44 min/market).
+    think: true  # Qwen3 default: chain-of-thought ON. Empirically required
+                 # for distribution propagation (dot-plot ranges, base-rate
+                 # math). Use `think: false` only for quick smoke-tests.
+
+# Fewer agents due to slower local inference
+agents:
+  num_agents: 5
+  max_steps: 8  # Bumped from 4 (and from 3 in daily runner overrides). Richer
+                # prompts with explicit threshold/units/base-rate restatement
+                # need more search room. Forced-forecast turn at the cap (in
+                # research_agent.py) prevents 0.5 fallback if still not done.
+  parallel_workers: 2  # Don't overwhelm local GPU
+
+supervisor:
+  enabled: true
+  max_queries: 2
+  confidence_threshold: high
+
+aggregation:
+  method: mean  # Simple mean works well with fewer agents
+
+# With the post-2026-04-30 prompt + rewording rewrite, agents are no longer
+# hedging-toward-0.5, so Platt extremization (which was tuned to fix that bias
+# on Qwen) actively overshoots. Empirical sweep across 8 daily markets on
+# 2026-04-30 with Sonnet showed a=1.0 (no extremization) yields the smallest
+# mean |p - market_price| on all 5 priced markets. Disable.
+calibration:
+  method: none
+  use_model_specific: false
+  platt_a: 2.0  # retained for reference; ignored when method=none
+
+search:
+  provider: exa
+  cache_enabled: true
+  max_results: 5
+  exa:
+    search_type: auto
+    use_highlights: true
+    highlights_max_characters: 4000
+
+logging:
+  level: INFO
+  format: console
+
+# Recommended models for RTX 3090 (24GB):
+# - deepseek-r1:14b : Best for reasoning tasks (9GB, Q4_K_M)
+# - qwen2.5:14b     : Good all-around (9GB)
+# - qwen2.5:32b     : Excellent quality (20GB, Q4_K_M)
+# - deepseek-r1:32b : Strong reasoning (20GB, Q4_K_M)
+#
+# For smaller GPUs (8-16GB):
+# - deepseek-r1:8b  : Distilled reasoning (5GB)
+# - qwen2.5:7b      : Fast, capable (5GB)
+# - llama3.2        : Fast general (2GB)

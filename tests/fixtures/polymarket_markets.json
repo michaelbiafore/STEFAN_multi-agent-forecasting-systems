@@ -1,0 +1,12 @@
+[
+  {
+    "id": "1",
+    "question": "Will example happen?",
+    "slug": "will-example-happen",
+    "closed": false,
+    "resolved": false,
+    "outcomes": ["Yes", "No"],
+    "outcomePrices": ["0.55", "0.45"],
+    "endDate": "2026-12-31T00:00:00Z"
+  }
+]

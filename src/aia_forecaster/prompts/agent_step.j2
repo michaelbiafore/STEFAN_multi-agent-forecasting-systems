@@ -1,0 +1,37 @@
+QUESTION:
+{{ question }}
+
+{% if market_context %}
+MARKET CONTEXT:
+{{ market_context }}
+{% endif %}
+
+{% if market_price is not none %}
+MARKET IMPLIED PROBABILITY (p_yes):
+{{ market_price }}
+
+(This is the current crowd consensus. Treat it as one piece of evidence, not the answer. If your forecast diverges from this materially, you should be able to explain why the market is mispriced.)
+{% endif %}
+
+Pick exactly one action and output JSON only.
+
+If you need more evidence:
+{"action":"search","query":"..."}
+
+If you have enough evidence to forecast:
+{"action":"forecast",
+ "resolution_criterion":"...",
+ "time_frame":"...",
+ "yes_case":"...",
+ "no_case":"...",
+ "base_rate":"...",
+ "key_findings":[...],
+ "uncertainties":[...],
+ "p_yes":<float in [0,1]>,
+ "rationale":"..."}
+
+Before issuing a "forecast" action, satisfy yourself that:
+- You have restated the resolution criterion (date, threshold, time frame, what number the resolution source publishes).
+- You have steelmanned both YES and NO.
+- You have a base rate.
+- If your p_yes is ≥ 0.95 or ≤ 0.05, you can name concrete scenarios under which you would be wrong, and their combined probability is genuinely below 5%.

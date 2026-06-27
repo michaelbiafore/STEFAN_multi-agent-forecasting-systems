@@ -1,0 +1,342 @@
+{
+  "notebook": "04_research_agent",
+  "provider": "qwen2.5:32b",
+  "question": {
+    "question": "Will the Federal Reserve hike rates in 2026?",
+    "description": "Resolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).",
+    "resolution_date": "2026-12-09",
+    "cutoff_date": "",
+    "current_market_price": 0.545,
+    "resolved_outcome": null
+  },
+  "params": {
+    "max_steps": 5,
+    "max_search_results": 5
+  },
+  "agents": [
+    {
+      "agent_id": "agent_0",
+      "p_yes": 0.6,
+      "rationale": "Based on the current economic forecasts and the Fed's recent signaling of patience with rate cuts, there is a moderate to high probability that the Federal Reserve may consider hiking rates in response to any inflationary pressures or changes in the economic outlook by 2026.",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "Federal Reserve rate hike predictions for 2026",
+          "results": [
+            {
+              "title": "Fed officials signal patience on rate cuts",
+              "url": "https://federalreserve.gov/press-releases",
+              "snippet": "Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.",
+              "published": "2025-03-05",
+              "score": 0.96
+            },
+            {
+              "title": "CME FedWatch: Markets price near-zero chance of March cut",
+              "url": "https://cmegroup.com/fedwatch",
+              "snippet": "Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.",
+              "published": "2025-03-08",
+              "score": 0.93
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike predictions for 2026\"}"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "query": "economic forecasts for US in 2026",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"economic forecasts for US in 2026\"}"
+        },
+        {
+          "step": 3,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\":\"forecast\",\"p_yes\":0.6,\"rationale\":\"Based on the current economic forecasts and the Fed's recent signaling of patience with rate cuts, there is a moderate to high probability that the Federal Reserve may consider hiking rates in response to any inflationary pressures or changes in the economic outlook by 2026.\"}"
+        }
+      ],
+      "confidence": 0.2,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "medium",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 1139,
+        "output_tokens": 109,
+        "total_tokens": 1248
+      },
+      "search_queries_made": 2,
+      "sources_consulted": 4
+    },
+    {
+      "agent_id": "agent_1",
+      "p_yes": 0.6,
+      "rationale": "Based on current economic forecasts and the Federal Reserve's recent signaling, there is a moderate to high probability of a rate hike in 2026 due to potential inflationary pressures and steady GDP growth.",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "Federal Reserve rate hike projections for 2026",
+          "results": [
+            {
+              "title": "Fed officials signal patience on rate cuts",
+              "url": "https://federalreserve.gov/press-releases",
+              "snippet": "Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.",
+              "published": "2025-03-05",
+              "score": 0.96
+            },
+            {
+              "title": "CME FedWatch: Markets price near-zero chance of March cut",
+              "url": "https://cmegroup.com/fedwatch",
+              "snippet": "Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.",
+              "published": "2025-03-08",
+              "score": 0.93
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike projections for 2026\"}"
+        },
+        {
+          "step": 2,
+          "action": "search",
+          "query": "economic forecasts for 2026 US inflation and GDP growth",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"economic forecasts for 2026 US inflation and GDP growth\"}"
+        },
+        {
+          "step": 3,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\":\"forecast\",\"p_yes\":0.6,\"rationale\":\"Based on current economic forecasts and the Federal Reserve's recent signaling, there is a moderate to high probability of a rate hike in 2026 due to potential inflationary pressures and steady GDP growth.\"}"
+        }
+      ],
+      "confidence": 0.2,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "medium",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 1142,
+        "output_tokens": 100,
+        "total_tokens": 1242
+      },
+      "search_queries_made": 2,
+      "sources_consulted": 4
+    }
+  ],
+  "aggregation": null,
+  "debate": null,
+  "supervisor": null,
+  "final_probability": null,
+  "final_confidence": null,
+  "llm_calls": [
+    {
+      "seq": 0,
+      "label": "agent_0",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike predictions for 2026\"}",
+      "input_tokens": 223,
+      "output_tokens": 20,
+      "total_tokens": 243,
+      "timestamp": "2026-06-13T04:33:29+00:00"
+    },
+    {
+      "seq": 1,
+      "label": "agent_0",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike predictions for 2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Fed officials signal patience on rate cuts\n   URL: https://federalreserve.gov/press-releases\n   Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.\n   Published: 2025-03-05\n\n2. CME FedWatch: Markets price near-zero chance of March cut\n   URL: https://cmegroup.com/fedwatch\n   Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.\n   Published: 2025-03-08\n"
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"economic forecasts for US in 2026\"}",
+      "input_tokens": 382,
+      "output_tokens": 19,
+      "total_tokens": 401,
+      "timestamp": "2026-06-13T04:33:35+00:00"
+    },
+    {
+      "seq": 2,
+      "label": "agent_0",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike predictions for 2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Fed officials signal patience on rate cuts\n   URL: https://federalreserve.gov/press-releases\n   Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.\n   Published: 2025-03-05\n\n2. CME FedWatch: Markets price near-zero chance of March cut\n   URL: https://cmegroup.com/fedwatch\n   Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.\n   Published: 2025-03-08\n"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"economic forecasts for US in 2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\":\"forecast\",\"p_yes\":0.6,\"rationale\":\"Based on the current economic forecasts and the Fed's recent signaling of patience with rate cuts, there is a moderate to high probability that the Federal Reserve may consider hiking rates in response to any inflationary pressures or changes in the economic outlook by 2026.\"}",
+      "input_tokens": 534,
+      "output_tokens": 70,
+      "total_tokens": 604,
+      "timestamp": "2026-06-13T04:33:54+00:00"
+    },
+    {
+      "seq": 3,
+      "label": "agent_1",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike projections for 2026\"}",
+      "input_tokens": 223,
+      "output_tokens": 20,
+      "total_tokens": 243,
+      "timestamp": "2026-06-13T04:34:00+00:00"
+    },
+    {
+      "seq": 4,
+      "label": "agent_1",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike projections for 2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Fed officials signal patience on rate cuts\n   URL: https://federalreserve.gov/press-releases\n   Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.\n   Published: 2025-03-05\n\n2. CME FedWatch: Markets price near-zero chance of March cut\n   URL: https://cmegroup.com/fedwatch\n   Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.\n   Published: 2025-03-08\n"
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"economic forecasts for 2026 US inflation and GDP growth\"}",
+      "input_tokens": 382,
+      "output_tokens": 22,
+      "total_tokens": 404,
+      "timestamp": "2026-06-13T04:34:06+00:00"
+    },
+    {
+      "seq": 5,
+      "label": "agent_1",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"Federal Reserve rate hike projections for 2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Fed officials signal patience on rate cuts\n   URL: https://federalreserve.gov/press-releases\n   Multiple FOMC members indicate no urgency to cut rates at upcoming meeting.\n   Published: 2025-03-05\n\n2. CME FedWatch: Markets price near-zero chance of March cut\n   URL: https://cmegroup.com/fedwatch\n   Fed funds futures imply 4% probability of a rate cut at the March 18-19 meeting.\n   Published: 2025-03-08\n"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"economic forecasts for 2026 US inflation and GDP growth\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\":\"forecast\",\"p_yes\":0.6,\"rationale\":\"Based on current economic forecasts and the Federal Reserve's recent signaling, there is a moderate to high probability of a rate hike in 2026 due to potential inflationary pressures and steady GDP growth.\"}",
+      "input_tokens": 537,
+      "output_tokens": 58,
+      "total_tokens": 595,
+      "timestamp": "2026-06-13T04:34:22+00:00"
+    }
+  ],
+  "notes": "Single research agent plus a two-agent preview on the contested question.",
+  "created_at": "2026-06-13T04:34:22+00:00",
+  "run_id": "5ef51848a2c9"
+}

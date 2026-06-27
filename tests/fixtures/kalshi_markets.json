@@ -1,0 +1,12 @@
+{
+  "markets": [
+    {
+      "ticker": "EXAMPLE-1",
+      "title": "Will example happen?",
+      "status": "open",
+      "yes_bid": "0.48",
+      "yes_ask": "0.52"
+    }
+  ],
+  "cursor": null
+}

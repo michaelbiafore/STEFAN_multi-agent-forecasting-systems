@@ -1,0 +1,615 @@
+{
+  "notebook": "08_forecasting_pipeline",
+  "provider": "qwen2.5:32b",
+  "question": {
+    "question": "Will the US enter a recession by the end of 2026?",
+    "description": "Resolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.",
+    "resolution_date": "2027-01-31",
+    "cutoff_date": "",
+    "current_market_price": 0.175,
+    "resolved_outcome": null
+  },
+  "params": {
+    "n_agents": 3,
+    "max_steps": 5,
+    "debate_rounds": 3,
+    "correlation": 0.3
+  },
+  "agents": [
+    {
+      "agent_id": "agent_0",
+      "p_yes": 0.2,
+      "rationale": "Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "US GDP growth projections for 2025-2026",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"US GDP growth projections for 2025-2026\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\"}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "strongly_bearish",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 631,
+        "output_tokens": 68,
+        "total_tokens": 699
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_1",
+      "p_yes": 0.2,
+      "rationale": "Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indicated.",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "US GDP growth forecasts for 2025-2026",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts for 2025-2026\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indicated.\"}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "strongly_bearish",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 631,
+        "output_tokens": 82,
+        "total_tokens": 713
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_2",
+      "p_yes": 0.2,
+      "rationale": "Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cautious.",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "US GDP growth forecasts 2025-2026",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts 2025-2026\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cautious.\"}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "strongly_bearish",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [
+        "Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cautious"
+      ],
+      "token_usage": {
+        "input_tokens": 630,
+        "output_tokens": 72,
+        "total_tokens": 702
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    }
+  ],
+  "aggregation": {
+    "method": "neyman",
+    "raw_probability": 0.2,
+    "extremized_probability": 0.0892,
+    "extremization_factor": 1.3693,
+    "input_probabilities": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "input_weights": [],
+    "effective_n": 1.88
+  },
+  "debate": {
+    "rounds": [
+      {
+        "round_number": 1,
+        "bull_argument": "The US economy is more susceptible to a recession by the end of 2026 due to several critical factors. First, the current high levels of inflation, despite recent decreases, remain above the Federal Reserve's target and could lead to aggressive monetary tightening that stifles economic growth. Second, geopolitical tensions, including ongoing trade disputes and conflicts like those in Ukraine, introduce significant uncertainty and volatility into financial markets which can undermine investor confidence and consumer spending. Third, there are structural issues within key sectors such as housing and technology where overvaluations have been noted; these sectors could experience a downturn that triggers broader economic consequences. Lastly, historical cycles suggest that the current prolonged period of expansion is reaching its limits, increasing the likelihood of an eventual recession.",
+        "bull_probability": 0.35,
+        "bear_argument": "The Bear's position argues for a lower probability of the US entering a recession by the end of 2026. Firstly, while inflation remains above target levels, recent data suggests that it is trending downward and may stabilize at an acceptable level without necessitating overly aggressive monetary policy actions from the Federal Reserve, which could stifle economic growth. Secondly, although geopolitical tensions do introduce uncertainty, there have been notable instances of resolution or de-escalation in key areas such as trade disputes with China and regional conflicts, which can bolster investor confidence and stabilize financial markets. Thirdly, while the housing market does show signs of overvaluation, recent regulatory measures and market corrections are expected to mitigate significant sector-specific downturns that could trigger broader economic consequences. Lastly, although historical cycles suggest a potential turn toward recession, current fiscal and monetary policies have historically shown adaptability in mitigating the severity and timing of such cycles.",
+        "bear_probability": 0.15,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "High inflation rates persisting above the Federal Reserve's target",
+          "Geopolitical tensions and trade disputes adding volatility to financial markets",
+          "Overvaluations in key sectors like housing and technology"
+        ],
+        "bear_key_evidence": [
+          "Recent inflation data indicating downward trends",
+          "De-escalation or resolution of significant geopolitical tensions",
+          "Regulatory measures and market corrections in overvalued sectors like housing",
+          "Historical adaptability of fiscal and monetary policies in mitigating recession risks"
+        ]
+      },
+      {
+        "round_number": 2,
+        "bull_argument": "While the Bear's points highlight potential stabilizing factors, they overlook several critical indicators that could drive the US economy into a recession by the end of 2026. Firstly, despite inflation trending downward, the Federal Reserve has raised interest rates significantly over the past year to combat high inflation levels, which can have lagged effects on economic growth and consumer spending. Secondly, while some geopolitical tensions may be easing, global supply chain disruptions continue to create uncertainty and could worsen if unexpected events occur, such as natural disasters or further conflict escalations. Thirdly, although regulatory measures are in place for the housing market, overvaluation remains a concern, especially if there is a significant downturn in employment rates or wage growth, which could lead to widespread foreclosures. Lastly, historical economic cycles often indicate that prolonged periods of expansion eventually culminate in a contraction phase; the current extended period without a recession increases the likelihood of an eventual downturn.",
+        "bull_probability": 0.35,
+        "bear_argument": "While the Bull's points raise valid concerns, there are several reasons to argue for a lower probability of a US recession by the end of 2026. Firstly, although interest rates have risen significantly, the Fed has signaled its willingness to pause and potentially reverse these hikes if economic data weakens. This adaptive monetary policy can mitigate the lagged effects on growth and consumer spending. Secondly, while global supply chains are still volatile, there are signs of improvement in logistics efficiency and inventory management, reducing uncertainty and risk from unexpected events. Thirdly, although housing market regulation is a concern, recent trends show that housing prices have begun to stabilize or even decline in some markets, which could prevent widespread overvaluation and foreclosures. Lastly, while economic cycles often lead to contractions, the current US economy benefits from strong fundamentals like robust labor markets and high corporate profitability, suggesting resilience against typical recessionary pressures.",
+        "bear_probability": 0.15,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Federal Reserve's aggressive interest rate hikes",
+          "Ongoing global supply chain disruptions",
+          "Overvaluation and potential vulnerabilities in the housing market",
+          "Historical cycles suggesting an increased risk of economic contraction"
+        ],
+        "bear_key_evidence": [
+          "The Federal Reserve's adaptive monetary policy stance",
+          "Improvements in global supply chain management and logistics efficiency",
+          "Housing market stabilization and declining prices in some areas",
+          "Resilient labor markets and high corporate profitability"
+        ]
+      },
+      {
+        "round_number": 3,
+        "bull_argument": "The Bull's argument posits that the US entering a recession by the end of 2026 is more likely than suggested. Despite the Bear's points, there are several factors indicating higher risk: First, while the Fed might be willing to pause or reverse rate hikes, high interest rates have historically lagged effects on economic growth and consumer spending, suggesting that even current levels could trigger a downturn before any adjustments take effect. Second, although global supply chains show signs of improvement, they remain fragile due to geopolitical tensions, which can unpredictably disrupt economic stability. Third, housing market stabilization does not negate the risk; high debt levels in real estate indicate potential vulnerabilities if rates rise further or stabilize at these elevated levels. Lastly, while labor markets and corporate profitability are robust now, these are cyclical indicators that can quickly shift under pressure from rising costs and reduced consumer confidence.",
+        "bull_probability": 0.35,
+        "bear_argument": "The Bear's argument counters the Bull's by highlighting several factors that suggest a lower probability of a US recession by the end of 2026. First, while high interest rates are indeed a concern, historical data shows that economic resilience can persist even under tight monetary policy conditions if other fundamentals remain strong. Second, although geopolitical tensions pose risks to global supply chains, recent improvements and diversification efforts have increased robustness against shocks. Third, the current state of the housing market indicates stabilization rather than imminent collapse; while high debt levels are a concern, they do not necessarily signal an impending downturn without further significant rate increases or economic shocks. Lastly, strong labor markets and corporate profitability suggest underlying economic health that could buffer against cyclical shifts, particularly if consumer confidence remains steady.",
+        "bear_probability": 0.15,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Historical lagged effects of high interest rates on economic growth",
+          "Geopolitical risks posing unpredictable disruptions to supply chains",
+          "High debt levels in the real estate sector as a potential vulnerability point",
+          "Cyclical nature of labor markets and corporate profitability"
+        ],
+        "bear_key_evidence": [
+          "Economic resilience under tight monetary policy conditions",
+          "Recent improvements in global supply chains through diversification efforts",
+          "Stabilization of the housing market without signs of imminent collapse",
+          "Strong labor markets and corporate profitability indicating economic health"
+        ]
+      }
+    ],
+    "bull_final_probability": 0.35,
+    "bear_final_probability": 0.15,
+    "consensus_reached": false,
+    "early_termination": false,
+    "token_usage": {
+      "input_tokens": 3190,
+      "output_tokens": 1487,
+      "total_tokens": 4677
+    }
+  },
+  "supervisor": {
+    "disagreements": [
+      "Experts remain divided between bullish momentum and bearish headwinds.",
+      "Mixed signals from analysts and experts point to potential structural issues."
+    ],
+    "queries": [
+      "What are the current indicators of economic growth vs. recession by the end of 2026?",
+      "How do recent expert analyses weigh positive momentum against structural challenges in predicting economic outcomes?",
+      "Can the market's implied probability be reconciled with expert opinions on a possible recession?"
+    ],
+    "search_results": {
+      "What are the current indicators of economic growth vs. recession by the end of 2026?": [
+        {
+          "title": "Analysis: Key factors for this event",
+          "url": "https://reuters.com/analysis/key-factors",
+          "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+          "published": "2025-02-15",
+          "score": 0.95
+        },
+        {
+          "title": "Expert consensus on upcoming resolution",
+          "url": "https://wsj.com/expert-consensus",
+          "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+          "published": "2025-02-18",
+          "score": 0.88
+        }
+      ],
+      "How do recent expert analyses weigh positive momentum against structural challenges in predicting economic outcomes?": [
+        {
+          "title": "Analysis: Key factors for this event",
+          "url": "https://reuters.com/analysis/key-factors",
+          "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+          "published": "2025-02-15",
+          "score": 0.95
+        },
+        {
+          "title": "Expert consensus on upcoming resolution",
+          "url": "https://wsj.com/expert-consensus",
+          "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+          "published": "2025-02-18",
+          "score": 0.88
+        }
+      ],
+      "Can the market's implied probability be reconciled with expert opinions on a possible recession?": [
+        {
+          "title": "Analysis: Key factors for this event",
+          "url": "https://reuters.com/analysis/key-factors",
+          "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+          "published": "2025-02-15",
+          "score": 0.95
+        },
+        {
+          "title": "Expert consensus on upcoming resolution",
+          "url": "https://wsj.com/expert-consensus",
+          "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+          "published": "2025-02-18",
+          "score": 0.88
+        }
+      ]
+    },
+    "p_yes": 0.2,
+    "confidence": "high",
+    "rationale": "The updated forecast remains at 0.2 as the evidence from additional searches corroborates the initial assessments provided by agents. Both recent analyses and expert opinions indicate a balanced outlook with mixed signals, supporting neither a higher nor lower probability of a recession by the end of 2026.",
+    "resolved_disagreements": [],
+    "unresolved_uncertainties": [],
+    "token_usage": {
+      "input_tokens": 1082,
+      "output_tokens": 179,
+      "total_tokens": 1261
+    }
+  },
+  "final_probability": 0.2,
+  "final_confidence": 0.8,
+  "llm_calls": [
+    {
+      "seq": 0,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"US GDP growth projections for 2025-2026\"}",
+      "input_tokens": 237,
+      "output_tokens": 24,
+      "total_tokens": 261,
+      "timestamp": "2026-06-13T04:44:03+00:00"
+    },
+    {
+      "seq": 1,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"US GDP growth projections for 2025-2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\"}",
+      "input_tokens": 394,
+      "output_tokens": 44,
+      "total_tokens": 438,
+      "timestamp": "2026-06-13T04:44:15+00:00"
+    },
+    {
+      "seq": 2,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts for 2025-2026\"}",
+      "input_tokens": 237,
+      "output_tokens": 24,
+      "total_tokens": 261,
+      "timestamp": "2026-06-13T04:44:22+00:00"
+    },
+    {
+      "seq": 3,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts for 2025-2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indicated.\"}",
+      "input_tokens": 394,
+      "output_tokens": 58,
+      "total_tokens": 452,
+      "timestamp": "2026-06-13T04:44:38+00:00"
+    },
+    {
+      "seq": 4,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts 2025-2026\"}",
+      "input_tokens": 237,
+      "output_tokens": 23,
+      "total_tokens": 260,
+      "timestamp": "2026-06-13T04:44:44+00:00"
+    },
+    {
+      "seq": 5,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\":\"search\",\"query\":\"US GDP growth forecasts 2025-2026\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\":\"forecast\",\"p_yes\":0.2,\"rationale\":\"Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cautious.\"}",
+      "input_tokens": 393,
+      "output_tokens": 49,
+      "total_tokens": 442,
+      "timestamp": "2026-06-13T04:44:58+00:00"
+    },
+    {
+      "seq": 6,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\n\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"The US economy is more susceptible to a recession by the end of 2026 due to several critical factors. First, the current high levels of inflation, despite recent decreases, remain above the Federal Reserve's target and could lead to aggressive monetary tightening that stifles economic growth. Second, geopolitical tensions, including ongoing trade disputes and conflicts like those in Ukraine, introduce significant uncertainty and volatility into financial markets which can undermine investor confidence and consumer spending. Third, there are structural issues within key sectors such as housing and technology where overvaluations have been noted; these sectors could experience a downturn that triggers broader economic consequences. Lastly, historical cycles suggest that the current prolonged period of expansion is reaching its limits, increasing the likelihood of an eventual recession.\", \"p_yes\": 0.35, \"key_evidence\": [\"High inflation rates persisting above the Federal Reserve's target\", \"Geopolitical tensions and trade disputes adding volatility to financial markets\", \"Overvaluations in key sectors like housing and technology\"]}",
+      "input_tokens": 357,
+      "output_tokens": 209,
+      "total_tokens": 566,
+      "timestamp": "2026-06-13T04:45:54+00:00"
+    },
+    {
+      "seq": 7,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\nBULL'S ARGUMENT:\nThe US economy is more susceptible to a recession by the end of 2026 due to several critical factors. First, the current high levels of inflation, despite recent decreases, remain above the Federal Reserve's target and could lead to aggressive monetary tightening that stifles economic growth. Second, geopolitical tensions, including ongoing trade disputes and conflicts like those in Ukraine, introduce significant uncertainty and volatility into financial markets which can undermine investor confidence and consumer spending. Third, there are structural issues within key sectors such as housing and technology where overvaluations have been noted; these sectors could experience a downturn that triggers broader economic consequences. Lastly, historical cycles suggest that the current prolonged period of expansion is reaching its limits, increasing the likelihood of an eventual recession.\nBull's probability: 0.3500\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\n    \"argument\": \"The Bear's position argues for a lower probability of the US entering a recession by the end of 2026. Firstly, while inflation remains above target levels, recent data suggests that it is trending downward and may stabilize at an acceptable level without necessitating overly aggressive monetary policy actions from the Federal Reserve, which could stifle economic growth. Secondly, although geopolitical tensions do introduce uncertainty, there have been notable instances of resolution or de-escalation in key areas such as trade disputes with China and regional conflicts, which can bolster investor confidence and stabilize financial markets. Thirdly, while the housing market does show signs of overvaluation, recent regulatory measures and market corrections are expected to mitigate significant sector-specific downturns that could trigger broader economic consequences. Lastly, although historical cycles suggest a potential turn toward recession, current fiscal and monetary policies have historically shown adaptability in mitigating the severity and timing of such cycles.\",\n    \"p_yes\": 0.15,\n    \"key_evidence\": [\n        \"Recent inflation data indicating downward trends\",\n        \"De-escalation or resolution of significant geopolitical tensions\",\n        \"Regulatory measures and market corrections in overvalued sectors like housing\",\n        \"Historical adaptability of fiscal and monetary policies in mitigating recession risks\"\n    ]\n}",
+      "input_tokens": 544,
+      "output_tokens": 265,
+      "total_tokens": 809,
+      "timestamp": "2026-06-13T04:47:12+00:00"
+    },
+    {
+      "seq": 8,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\nBEAR'S PREVIOUS ARGUMENT:\nThe Bear's position argues for a lower probability of the US entering a recession by the end of 2026. Firstly, while inflation remains above target levels, recent data suggests that it is trending downward and may stabilize at an acceptable level without necessitating overly aggressive monetary policy actions from the Federal Reserve, which could stifle economic growth. Secondly, although geopolitical tensions do introduce uncertainty, there have been notable instances of resolution or de-escalation in key areas such as trade disputes with China and regional conflicts, which can bolster investor confidence and stabilize financial markets. Thirdly, while the housing market does show signs of overvaluation, recent regulatory measures and market corrections are expected to mitigate significant sector-specific downturns that could trigger broader economic consequences. Lastly, although historical cycles suggest a potential turn toward recession, current fiscal and monetary policies have historically shown adaptability in mitigating the severity and timing of such cycles.\nBear's probability: 0.1500\n\nYou must directly address the Bear's points.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\n    \"argument\": \"While the Bear's points highlight potential stabilizing factors, they overlook several critical indicators that could drive the US economy into a recession by the end of 2026. Firstly, despite inflation trending downward, the Federal Reserve has raised interest rates significantly over the past year to combat high inflation levels, which can have lagged effects on economic growth and consumer spending. Secondly, while some geopolitical tensions may be easing, global supply chain disruptions continue to create uncertainty and could worsen if unexpected events occur, such as natural disasters or further conflict escalations. Thirdly, although regulatory measures are in place for the housing market, overvaluation remains a concern, especially if there is a significant downturn in employment rates or wage growth, which could lead to widespread foreclosures. Lastly, historical economic cycles often indicate that prolonged periods of expansion eventually culminate in a contraction phase; the current extended period without a recession increases the likelihood of an eventual downturn.\",\n    \"p_yes\": 0.35,\n    \"key_evidence\": [\n        \"Federal Reserve's aggressive interest rate hikes\",\n        \"Ongoing global supply chain disruptions\",\n        \"Overvaluation and potential vulnerabilities in the housing market\",\n        \"Historical cycles suggesting an increased risk of economic contraction\"\n    ]\n}",
+      "input_tokens": 568,
+      "output_tokens": 260,
+      "total_tokens": 828,
+      "timestamp": "2026-06-13T04:48:27+00:00"
+    },
+    {
+      "seq": 9,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\nBULL'S ARGUMENT:\nWhile the Bear's points highlight potential stabilizing factors, they overlook several critical indicators that could drive the US economy into a recession by the end of 2026. Firstly, despite inflation trending downward, the Federal Reserve has raised interest rates significantly over the past year to combat high inflation levels, which can have lagged effects on economic growth and consumer spending. Secondly, while some geopolitical tensions may be easing, global supply chain disruptions continue to create uncertainty and could worsen if unexpected events occur, such as natural disasters or further conflict escalations. Thirdly, although regulatory measures are in place for the housing market, overvaluation remains a concern, especially if there is a significant downturn in employment rates or wage growth, which could lead to widespread foreclosures. Lastly, historical economic cycles often indicate that prolonged periods of expansion eventually culminate in a contraction phase; the current extended period without a recession increases the likelihood of an eventual downturn.\nBull's probability: 0.3500\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\n    \"argument\": \"While the Bull's points raise valid concerns, there are several reasons to argue for a lower probability of a US recession by the end of 2026. Firstly, although interest rates have risen significantly, the Fed has signaled its willingness to pause and potentially reverse these hikes if economic data weakens. This adaptive monetary policy can mitigate the lagged effects on growth and consumer spending. Secondly, while global supply chains are still volatile, there are signs of improvement in logistics efficiency and inventory management, reducing uncertainty and risk from unexpected events. Thirdly, although housing market regulation is a concern, recent trends show that housing prices have begun to stabilize or even decline in some markets, which could prevent widespread overvaluation and foreclosures. Lastly, while economic cycles often lead to contractions, the current US economy benefits from strong fundamentals like robust labor markets and high corporate profitability, suggesting resilience against typical recessionary pressures.\",\n    \"p_yes\": 0.15,\n    \"key_evidence\": [\n        \"The Federal Reserve's adaptive monetary policy stance\",\n        \"Improvements in global supply chain management and logistics efficiency\",\n        \"Housing market stabilization and declining prices in some areas\",\n        \"Resilient labor markets and high corporate profitability\"\n    ]\n}",
+      "input_tokens": 583,
+      "output_tokens": 259,
+      "total_tokens": 842,
+      "timestamp": "2026-06-13T04:49:37+00:00"
+    },
+    {
+      "seq": 10,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\nBEAR'S PREVIOUS ARGUMENT:\nWhile the Bull's points raise valid concerns, there are several reasons to argue for a lower probability of a US recession by the end of 2026. Firstly, although interest rates have risen significantly, the Fed has signaled its willingness to pause and potentially reverse these hikes if economic data weakens. This adaptive monetary policy can mitigate the lagged effects on growth and consumer spending. Secondly, while global supply chains are still volatile, there are signs of improvement in logistics efficiency and inventory management, reducing uncertainty and risk from unexpected events. Thirdly, although housing market regulation is a concern, recent trends show that housing prices have begun to stabilize or even decline in some markets, which could prevent widespread overvaluation and foreclosures. Lastly, while economic cycles often lead to contractions, the current US economy benefits from strong fundamentals like robust labor markets and high corporate profitability, suggesting resilience against typical recessionary pressures.\nBear's probability: 0.1500\n\nYou must directly address the Bear's points.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\n  \"argument\": \"The Bull's argument posits that the US entering a recession by the end of 2026 is more likely than suggested. Despite the Bear's points, there are several factors indicating higher risk: First, while the Fed might be willing to pause or reverse rate hikes, high interest rates have historically lagged effects on economic growth and consumer spending, suggesting that even current levels could trigger a downturn before any adjustments take effect. Second, although global supply chains show signs of improvement, they remain fragile due to geopolitical tensions, which can unpredictably disrupt economic stability. Third, housing market stabilization does not negate the risk; high debt levels in real estate indicate potential vulnerabilities if rates rise further or stabilize at these elevated levels. Lastly, while labor markets and corporate profitability are robust now, these are cyclical indicators that can quickly shift under pressure from rising costs and reduced consumer confidence.\",\n  \"p_yes\": 0.35,\n  \"key_evidence\": [\n    \"Historical lagged effects of high interest rates on economic growth\",\n    \"Geopolitical risks posing unpredictable disruptions to supply chains\",\n    \"High debt levels in the real estate sector as a potential vulnerability point\",\n    \"Cyclical nature of labor markets and corporate profitability\"\n  ]\n}",
+      "input_tokens": 568,
+      "output_tokens": 260,
+      "total_tokens": 828,
+      "timestamp": "2026-06-13T04:50:48+00:00"
+    },
+    {
+      "seq": 11,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nCURRENT AGGREGATE PROBABILITY: 0.0892\n\nBULL'S ARGUMENT:\nThe Bull's argument posits that the US entering a recession by the end of 2026 is more likely than suggested. Despite the Bear's points, there are several factors indicating higher risk: First, while the Fed might be willing to pause or reverse rate hikes, high interest rates have historically lagged effects on economic growth and consumer spending, suggesting that even current levels could trigger a downturn before any adjustments take effect. Second, although global supply chains show signs of improvement, they remain fragile due to geopolitical tensions, which can unpredictably disrupt economic stability. Third, housing market stabilization does not negate the risk; high debt levels in real estate indicate potential vulnerabilities if rates rise further or stabilize at these elevated levels. Lastly, while labor markets and corporate profitability are robust now, these are cyclical indicators that can quickly shift under pressure from rising costs and reduced consumer confidence.\nBull's probability: 0.3500\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\n  \"argument\": \"The Bear's argument counters the Bull's by highlighting several factors that suggest a lower probability of a US recession by the end of 2026. First, while high interest rates are indeed a concern, historical data shows that economic resilience can persist even under tight monetary policy conditions if other fundamentals remain strong. Second, although geopolitical tensions pose risks to global supply chains, recent improvements and diversification efforts have increased robustness against shocks. Third, the current state of the housing market indicates stabilization rather than imminent collapse; while high debt levels are a concern, they do not necessarily signal an impending downturn without further significant rate increases or economic shocks. Lastly, strong labor markets and corporate profitability suggest underlying economic health that could buffer against cyclical shifts, particularly if consumer confidence remains steady.\",\n  \"p_yes\": 0.15,\n  \"key_evidence\": [\n    \"Economic resilience under tight monetary policy conditions\",\n    \"Recent improvements in global supply chains through diversification efforts\",\n    \"Stabilization of the housing market without signs of imminent collapse\",\n    \"Strong labor markets and corporate profitability indicating economic health\"\n  ]\n}",
+      "input_tokens": 570,
+      "output_tokens": 234,
+      "total_tokens": 804,
+      "timestamp": "2026-06-13T04:51:52+00:00"
+    },
+    {
+      "seq": 12,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the SUPERVISOR agent.\n\nYou receive M agent forecasts and rationales for the same question.\nYour job is NOT to average them directly.\n\nStep 1: Identify key disagreements, ambiguities, missing base rates, or claims that should be fact-checked.\nStep 2: Propose up to 3 clarifying search queries that would resolve these disagreements.\n\nOutput JSON only with:\n{\"disagreements\": [\"...\"], \"queries\": [\"...\"]}\n\nAGENT INPUTS:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti"
+        }
+      ],
+      "response": "{\"disagreements\": [\"Experts remain divided between bullish momentum and bearish headwinds.\", \"Mixed signals from analysts and experts point to potential structural issues.\"], \"queries\": [\"What are the current indicators of economic growth vs. recession by the end of 2026?\", \"How do recent expert analyses weigh positive momentum against structural challenges in predicting economic outcomes?\", \"Can the market's implied probability be reconciled with expert opinions on a possible recession?\"]}",
+      "input_tokens": 315,
+      "output_tokens": 95,
+      "total_tokens": 410,
+      "timestamp": "2026-06-13T04:52:18+00:00"
+    },
+    {
+      "seq": 13,
+      "label": "pipeline",
+      "model": "qwen2.5:32b",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the SUPERVISOR agent.\n\nGiven:\n1) The original question\n2) The set of agent forecasts and rationales\n3) Additional evidence from your follow-up searches\n\nYou must output:\n1) Updated forecast p_yes in [0,1]\n2) Confidence in whether your update direction is correct: \"high\" | \"medium\" | \"low\"\n3) A short rationale\n\nOutput JSON only:\n{\"p_yes\": 0.0, \"confidence\": \"high\", \"rationale\": \"...\"}\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT INPUTS:\nAgent: agent_0\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Recent analysis indicates a balanced outlook with multiple indicators suggesting moderate probability, while experts remain divided between bullish momentum and bearish headwinds.\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from analysts and experts, with some pointing to positive momentum and others to potential structural issues, a modest probability of a recession by the end of 2026 is indic\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.20\nConfidence: 0.60\nRationale: Based on the mixed signals from expert analyses, indicating a balanced outlook with both positive momentum and structural challenges, the probability is slightly above market implied but remains cauti\n\nSUPERVISOR SEARCH EVIDENCE:\nQUERY: What are the current indicators of economic growth vs. recession by the end of 2026?\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n\nQUERY: How do recent expert analyses weigh positive momentum against structural challenges in predicting economic outcomes?\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n\nQUERY: Can the market's implied probability be reconciled with expert opinions on a possible recession?\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\n  \"p_yes\": 0.2,\n  \"confidence\": \"high\",\n  \"rationale\": \"The updated forecast remains at 0.2 as the evidence from additional searches corroborates the initial assessments provided by agents. Both recent analyses and expert opinions indicate a balanced outlook with mixed signals, supporting neither a higher nor lower probability of a recession by the end of 2026.\"\n}",
+      "input_tokens": 767,
+      "output_tokens": 84,
+      "total_tokens": 851,
+      "timestamp": "2026-06-13T04:52:42+00:00"
+    }
+  ],
+  "notes": "Full AIA pipeline: research \u2192 aggregate \u2192 debate \u2192 supervisor.",
+  "created_at": "2026-06-13T04:52:42+00:00",
+  "run_id": "c43adf696784"
+}

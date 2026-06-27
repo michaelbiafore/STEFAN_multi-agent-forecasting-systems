@@ -1,0 +1,20 @@
+# Workshop: one image, both surfaces, no API keys needed.
+#   docker compose up        # → dashboard at http://localhost:8501
+#                            #   Jupyter Lab at http://localhost:8888
+# Both services build/run the same image (built once, cached). The dashboard
+# uses the offline fixtures baked into the image; the notebooks run in mock mode.
+services:
+  notebooks:
+    build: .
+    image: forecasting-agents
+    container_name: forecasting-agents-notebooks
+    ports:
+      - "8888:8888"
+
+  dashboard:
+    build: .
+    image: forecasting-agents
+    container_name: forecasting-agents-dashboard
+    command: ["aia", "serve", "--host", "0.0.0.0", "--port", "8501"]
+    ports:
+      - "8501:8501"

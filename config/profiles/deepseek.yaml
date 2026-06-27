@@ -1,0 +1,61 @@
+# DeepSeek Direct Profile
+# =======================
+# Production daily run via DeepSeek's OpenAI-compatible API. Default is
+# `deepseek-v4-pro`, the current flagship. `deepseek-v4-flash` is cheaper
+# but lower quality — switch via override if cost dominates.
+#
+# Direct API runs ~50-75% cheaper during off-peak hours (16:30-00:30 UTC),
+# which fully covers the 04:00 UTC nightly run.
+#
+# Note: legacy aliases `deepseek-chat` / `deepseek-reasoner` no longer
+# resolve on the direct API as of 2026-05; use the explicit V4 IDs.
+#
+# Requires: DEEPSEEK_API_KEY in .env
+
+llm:
+  provider: openai
+  temperature: 0.5
+  # Reasoner models burn most of their output budget on chain-of-thought
+  # before emitting the forecast JSON — at 1500 the JSON gets truncated
+  # mid-string and the parser falls back to p_yes=0.5. 8000 is empirically
+  # enough headroom on KXFED-class questions; bump higher if forced
+  # fallbacks reappear in records.
+  max_tokens: 8000
+  cache_enabled: true
+  openai:
+    base_url: https://api.deepseek.com
+    model: deepseek-v4-pro
+    api_key: ${DEEPSEEK_API_KEY}
+
+agents:
+  num_agents: 5
+  max_steps: 6
+  parallel_workers: 3
+
+supervisor:
+  enabled: true
+  max_queries: 2
+  confidence_threshold: high
+
+aggregation:
+  method: mean
+
+# Same rationale as local.yaml: post-2026-04-30 prompt rewrite no longer
+# hedges toward 0.5, so Platt extremization overshoots. Re-tune once we
+# have resolved-market Brier scores against DeepSeek.
+calibration:
+  method: none
+  use_model_specific: false
+
+search:
+  provider: exa
+  max_results: 5
+  cache_enabled: true
+  exa:
+    search_type: auto
+    use_highlights: true
+    highlights_max_characters: 4000
+
+logging:
+  level: INFO
+  format: console

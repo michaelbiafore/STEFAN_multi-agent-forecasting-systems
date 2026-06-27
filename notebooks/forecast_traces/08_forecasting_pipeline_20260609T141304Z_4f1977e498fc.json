@@ -1,0 +1,561 @@
+{
+  "notebook": "08_forecasting_pipeline",
+  "provider": "mock-model",
+  "question": {
+    "question": "Will the US enter a recession by the end of 2026?",
+    "description": "Resolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.",
+    "resolution_date": "2027-01-31",
+    "cutoff_date": "",
+    "current_market_price": 0.175,
+    "resolved_outcome": null
+  },
+  "params": {
+    "n_agents": 3,
+    "max_steps": 5,
+    "debate_rounds": 3,
+    "correlation": 0.3
+  },
+  "agents": [
+    {
+      "agent_id": "agent_0",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 666,
+        "output_tokens": 36,
+        "total_tokens": 702
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_1",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 666,
+        "output_tokens": 36,
+        "total_tokens": 702
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_2",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 666,
+        "output_tokens": 36,
+        "total_tokens": 702
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    }
+  ],
+  "aggregation": {
+    "method": "neyman",
+    "raw_probability": 0.6,
+    "extremized_probability": 0.6369,
+    "extremization_factor": 1.3693,
+    "input_probabilities": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "input_weights": [],
+    "effective_n": 1.88
+  },
+  "debate": {
+    "rounds": [
+      {
+        "round_number": 1,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      },
+      {
+        "round_number": 2,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      },
+      {
+        "round_number": 3,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      }
+    ],
+    "bull_final_probability": 0.68,
+    "bear_final_probability": 0.52,
+    "consensus_reached": false,
+    "early_termination": false,
+    "token_usage": {
+      "input_tokens": 1636,
+      "output_tokens": 162,
+      "total_tokens": 1798
+    }
+  },
+  "supervisor": {
+    "disagreements": [
+      "Agents differ on base rate anchoring"
+    ],
+    "queries": [
+      "base rate for event"
+    ],
+    "search_results": {
+      "base rate for event": [
+        {
+          "title": "Analysis: Key factors for this event",
+          "url": "https://reuters.com/analysis/key-factors",
+          "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+          "published": "2025-02-15",
+          "score": 0.95
+        },
+        {
+          "title": "Expert consensus on upcoming resolution",
+          "url": "https://wsj.com/expert-consensus",
+          "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+          "published": "2025-02-18",
+          "score": 0.88
+        }
+      ]
+    },
+    "p_yes": 0.58,
+    "confidence": "medium",
+    "rationale": "Mock supervisor: ensemble looks reasonable",
+    "resolved_disagreements": [],
+    "unresolved_uncertainties": [],
+    "token_usage": {
+      "input_tokens": 538,
+      "output_tokens": 44,
+      "total_tokens": 582
+    }
+  },
+  "final_probability": 0.6075,
+  "final_confidence": 0.6,
+  "llm_calls": [
+    {
+      "seq": 0,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 270,
+      "output_tokens": 16,
+      "total_tokens": 286,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 1,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 396,
+      "output_tokens": 20,
+      "total_tokens": 416,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 2,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 270,
+      "output_tokens": 16,
+      "total_tokens": 286,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 3,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 396,
+      "output_tokens": 20,
+      "total_tokens": 416,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 4,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 270,
+      "output_tokens": 16,
+      "total_tokens": 286,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 5,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the US enter a recession by the end of 2026?\n\nMARKET CONTEXT:\nResolves YES if US real GDP (seasonally adjusted annualized) contracts for two consecutive quarters between Q2 2025 and Q4 2026, or the NBER declares a recession dated within that window.\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.175\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 396,
+      "output_tokens": 20,
+      "total_tokens": 416,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 6,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\n\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 230,
+      "output_tokens": 28,
+      "total_tokens": 258,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 7,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 290,
+      "output_tokens": 26,
+      "total_tokens": 316,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 8,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBEAR'S PREVIOUS ARGUMENT:\nMock bear case: uncertainty warrants caution\nBear's probability: 0.5200\n\nYou must directly address the Bear's points.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 268,
+      "output_tokens": 28,
+      "total_tokens": 296,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 9,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 290,
+      "output_tokens": 26,
+      "total_tokens": 316,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 10,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBEAR'S PREVIOUS ARGUMENT:\nMock bear case: uncertainty warrants caution\nBear's probability: 0.5200\n\nYou must directly address the Bear's points.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 268,
+      "output_tokens": 28,
+      "total_tokens": 296,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 11,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 290,
+      "output_tokens": 26,
+      "total_tokens": 316,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 12,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the SUPERVISOR agent.\n\nYou receive M agent forecasts and rationales for the same question.\nYour job is NOT to average them directly.\n\nStep 1: Identify key disagreements, ambiguities, missing base rates, or claims that should be fact-checked.\nStep 2: Propose up to 3 clarifying search queries that would resolve these disagreements.\n\nOutput JSON only with:\n{\"disagreements\": [\"...\"], \"queries\": [\"...\"]}\n\nAGENT INPUTS:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast"
+        }
+      ],
+      "response": "{\"disagreements\": [\"Agents differ on base rate anchoring\"], \"queries\": [\"base rate for event\"]}",
+      "input_tokens": 196,
+      "output_tokens": 24,
+      "total_tokens": 220,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    },
+    {
+      "seq": 13,
+      "label": "pipeline",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the SUPERVISOR agent.\n\nGiven:\n1) The original question\n2) The set of agent forecasts and rationales\n3) Additional evidence from your follow-up searches\n\nYou must output:\n1) Updated forecast p_yes in [0,1]\n2) Confidence in whether your update direction is correct: \"high\" | \"medium\" | \"low\"\n3) A short rationale\n\nOutput JSON only:\n{\"p_yes\": 0.0, \"confidence\": \"high\", \"rationale\": \"...\"}\n\nQUESTION:\nWill the US enter a recession by the end of 2026?\n\nAGENT INPUTS:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nSUPERVISOR SEARCH EVIDENCE:\nQUERY: base rate for event\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"p_yes\": 0.58, \"confidence\": \"medium\", \"rationale\": \"Mock supervisor: ensemble looks reasonable\"}",
+      "input_tokens": 342,
+      "output_tokens": 20,
+      "total_tokens": 362,
+      "timestamp": "2026-06-09T14:13:04+00:00"
+    }
+  ],
+  "notes": "Full AIA pipeline: research \u2192 aggregate \u2192 debate \u2192 supervisor.",
+  "created_at": "2026-06-09T14:13:04+00:00",
+  "run_id": "4f1977e498fc"
+}

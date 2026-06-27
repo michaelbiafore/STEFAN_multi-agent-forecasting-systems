@@ -1,0 +1,43 @@
+# Haiku Profile (A/B Test)
+# ========================
+# Cheap frontier API for comparison with local Ollama models.
+# Cost estimate: ~$5-7/month for 5-7 daily markets with 3 agents.
+#
+# Requires: ANTHROPIC_API_KEY in .env
+
+llm:
+  provider: anthropic
+  temperature: 0.7
+  max_tokens: 1200
+  anthropic:
+    model: claude-haiku-4-5-20251001
+
+agents:
+  num_agents: 3
+  max_steps: 3
+  parallel_workers: 3
+
+supervisor:
+  enabled: true
+  max_queries: 1
+  confidence_threshold: high
+
+aggregation:
+  method: mean
+
+calibration:
+  method: platt
+  use_model_specific: true
+
+search:
+  provider: exa
+  max_results: 4
+  cache_enabled: true
+  exa:
+    search_type: auto
+    use_highlights: true
+    highlights_max_characters: 4000
+
+logging:
+  level: INFO
+  format: console

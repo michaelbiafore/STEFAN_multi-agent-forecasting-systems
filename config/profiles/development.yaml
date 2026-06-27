@@ -1,0 +1,44 @@
+# Development Profile
+# ====================
+# For local development and testing.
+# Uses mock provider by default for fast iteration without API costs.
+
+llm:
+  provider: mock  # Change to openai/anthropic for real testing
+  temperature: 0.7
+  max_tokens: 800
+  cache_enabled: true
+
+agents:
+  num_agents: 2
+  max_steps: 3
+  parallel_workers: 2
+
+supervisor:
+  enabled: true
+  max_queries: 1
+  confidence_threshold: medium  # More lenient for testing
+
+aggregation:
+  method: mean
+
+calibration:
+  method: none  # Skip calibration during dev
+
+search:
+  provider: none  # Disable search for fast testing
+  # Change to tavily for integration testing
+
+logging:
+  level: DEBUG
+  format: console
+
+storage:
+  database_url: sqlite:///./var/aia.db
+
+markets:
+  filters:
+    platforms:
+      - manifold
+  pull_limit: 10
+  forecast_limit: 5

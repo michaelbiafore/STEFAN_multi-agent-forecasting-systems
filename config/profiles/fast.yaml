@@ -1,0 +1,36 @@
+# Fast Profile
+# =============
+# Optimized for speed and cost efficiency.
+# Fewer agents, shorter searches, suitable for experimentation.
+
+llm:
+  provider: openai
+  temperature: 0.7
+  max_tokens: 800
+  openai:
+    model: gpt-4o-mini
+
+agents:
+  num_agents: 3
+  max_steps: 4
+  parallel_workers: 3
+
+supervisor:
+  enabled: true
+  max_queries: 1
+  confidence_threshold: high
+
+aggregation:
+  method: mean
+
+calibration:
+  method: platt
+  use_model_specific: true
+
+search:
+  max_results: 4
+  cache_enabled: true
+
+logging:
+  level: INFO
+  format: console

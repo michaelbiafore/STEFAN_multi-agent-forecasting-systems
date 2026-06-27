@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aia-forecaster"
+version = "0.1.0"
+description = "Operational replication of Bridgewater AIA Forecaster (agentic search, supervisor reconciliation, Platt scaling) with read-only prediction market tracking."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Stefan Jansen" }]
+
+dependencies = [
+  "typer>=0.12.3",
+  "pydantic>=2.7.4",
+  "pydantic-settings>=2.3.4",
+  "httpx>=0.27.0",
+  "tenacity>=8.3.0",
+  "sqlalchemy>=2.0.31",
+  "alembic>=1.13.2",
+  "structlog>=24.1.0",
+  "orjson>=3.10.6",
+  "jinja2>=3.1.4",
+  "rich>=13.7.1",
+  "streamlit>=1.36.0",
+  "pandas>=2.2.2",
+  "numpy>=1.26.4",
+  "matplotlib>=3.8.4",
+  "cryptography>=42.0.8",
+  "openai>=1.40.0",
+  "anthropic>=0.34.0",
+  "pyyaml>=6.0.1",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.7",
+  "respx>=0.21.1",
+  "ruff>=0.5.5",
+  "mypy>=1.10.0",
+  "types-requests>=2.32.0.20240712",
+]
+# Workshop notebooks (notebooks/). The system already brings numpy, pandas,
+# matplotlib, httpx; these are the only additions, so one `uv sync --extra
+# notebooks` yields a single environment that runs both the dashboard and the
+# notebooks.
+notebooks = [
+  "jupyterlab>=4.2.0",
+  "polars>=1.0.0",
+  "ipykernel>=6.29.0",
+  "python-dotenv>=1.0.0",  # notebooks auto-load the repo-root .env (same as the system)
+  "langgraph>=0.2.0",      # notebook 10 expresses the pipeline as a LangGraph StateGraph
+]
+
+[project.scripts]
+aia = "aia_forecaster.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aia_forecaster"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true

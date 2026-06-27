@@ -1,0 +1,124 @@
+# aia-forecaster runner configuration
+# ====================================
+# Copy this file to `runner.toml` (gitignored) and edit for your environment.
+#
+# The runner config layers on top of the main AIAConfig:
+#   - aia-config.yaml + a profile (e.g. `production`, `local`, `deepseek`)
+#     defines the LLM, search backend, agent count, etc.
+#   - this file selects which markets to forecast and where to send results.
+#
+# Usage:
+#   uv run aia run-daily --config runner.toml --list-markets   # preview
+#   uv run aia run-daily --config runner.toml --dry-run        # smoke test
+#   uv run aia run-daily --config runner.toml                  # full run
+
+[runner]
+# Path to the main AIAConfig YAML. Omit to use auto-discovery (looks for
+# aia-config.yaml in cwd, $XDG_CONFIG_HOME/aia, etc.).
+aia_config_path = "aia-config.yaml"
+
+# Profile selected on the AIAConfig. Available out of the box:
+#   production  -- 10 agents, Anthropic Claude (paper-faithful reference)
+#   fast        -- 3 agents, GPT-4o-mini
+#   local       -- 5 agents, Ollama (no API costs, requires local model)
+#   deepseek    -- 3 agents, DeepSeek V4 Pro direct API
+#   openrouter  -- routes via OpenRouter (multi-model A/B)
+#   haiku       -- Claude Haiku for cheap A/B tests
+#   backtest    -- point-in-time evaluation
+base_profile = "local"
+
+# Max markets to refresh per platform on each pull step.
+pull_limit = 200
+
+# Markets to drop unconditionally (e.g. resolved markets the upstream feed
+# hasn't rolled off yet). Empty in the default config.
+skip_markets = []
+
+# ---------------------------------------------------------------------------
+# Profiles: per-mode overrides applied on top of base_profile
+# ---------------------------------------------------------------------------
+# Each [profiles.<name>] block defines a "mode" — a tag attached to series
+# and static markets. The `overrides` table uses dotted paths into AIAConfig.
+
+[profiles.daily]
+upload_enabled = true
+overrides = { "agents.num_agents" = 3, "agents.max_steps" = 4, "agents.parallel_workers" = 2, "supervisor.max_queries" = 1, "search.max_results" = 4 }
+
+[profiles.deep]
+upload_enabled = true
+overrides = { "agents.num_agents" = 5, "agents.max_steps" = 4, "agents.parallel_workers" = 2, "supervisor.max_queries" = 2, "search.max_results" = 5 }
+
+# A/B-test mode: same selection, different base profile (e.g. cheap API model
+# vs local LLM). Lets a single nightly cycle write two forecasts per market.
+# [profiles.api_test]
+# base_profile = "haiku"
+# upload_enabled = true
+# overrides = { "agents.num_agents" = 3, "agents.max_steps" = 3 }
+
+# ---------------------------------------------------------------------------
+# Optional ingest sink: HTTP POST forecasts to a remote service
+# ---------------------------------------------------------------------------
+# Omit the [ingest] section to disable HTTP fan-out. Forecasts still land
+# in the local SQLite DB and are visible via `aia serve` and `aia api`.
+#
+# [ingest]
+# url = "https://your-site.example.com/api/forecasts/ingest/"
+# api_key_env = "FORECAST_INGEST_API_KEY"  # name of env var holding the key
+# timeout_seconds = 30.0
+# # Optional: when --use-tracked is passed, fetch the active market list from
+# # this URL instead of (or in addition to) local series-based selection.
+# tracked_url = "https://your-site.example.com/api/forecasts/tracked/"
+
+# ---------------------------------------------------------------------------
+# Series-based market selection (recommended)
+# ---------------------------------------------------------------------------
+# For each series, the runner queries the local DB for open markets whose
+# market_id starts with the prefix, filters to the probability band, and
+# picks the N nearest to 50% (most uncertain = most informative to forecast).
+# Markets self-cycle as they resolve — no manual ID updates needed.
+#
+# Series selection currently supports Kalshi (yes_ask / last_price on the
+# 0-100 scale). Adding other platforms is a connector-level extension.
+
+[[series]]
+platform = "kalshi"
+series_prefix = "KXFED"        # Federal Reserve target rate
+mode = "daily"
+max_markets = 1                # keep 1 per series so no category floods the strip
+category = "fed_rates"
+priority = 20
+is_featured = true
+min_probability = 15
+max_probability = 85
+max_horizon_days = 200         # drop contracts resolving >200d out (agent anchors badly far out)
+
+[[series]]
+platform = "kalshi"
+series_prefix = "KXCPIYOY"     # CPI year-over-year
+mode = "daily"
+max_markets = 2
+category = "inflation"
+priority = 15
+is_featured = true
+
+[[series]]
+platform = "kalshi"
+series_prefix = "KXGDP"        # GDP growth
+mode = "daily"
+max_markets = 2
+category = "gdp"
+priority = 10
+is_featured = true
+
+# ---------------------------------------------------------------------------
+# Static markets (optional)
+# ---------------------------------------------------------------------------
+# Use [[markets]] for one-off markets that don't fit a series.
+#
+# [[markets]]
+# platform = "polymarket"
+# market_id = "some-condition-id"
+# mode = "deep"
+# category = "economics"
+# priority = 5
+# is_featured = false

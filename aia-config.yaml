@@ -1,0 +1,205 @@
+# AIA Forecaster Configuration
+# =============================
+# Main configuration file for AIA Forecaster.
+#
+# Quick Start:
+#   1. Copy this file or create your own aia-config.yaml
+#   2. Set API keys via environment variables:
+#      export OPENAI_API_KEY="sk-..."
+#      export TAVILY_API_KEY="tvly-..."
+#   3. Run: aia forecast
+#
+# Configuration Loading Order:
+#   1. This file (base configuration)
+#   2. Profile (if specified via --profile or below)
+#   3. Environment variables (secrets only)
+#   4. Command-line overrides (--override key=value)
+#
+# Available Profiles (in config/profiles/):
+#   - production  : Full 10-agent ensemble with Neyman extremization
+#   - fast        : 3 agents, quick iteration, lower cost
+#   - backtest    : Point-in-time evaluation on historical data
+#   - local       : Use local LLM via Ollama (no API costs)
+#   - development : Mock provider for testing
+
+# Uncomment to use a profile:
+# profile: production
+
+# =============================================================================
+# LLM Configuration
+# =============================================================================
+llm:
+  # Provider: openai, anthropic, ollama, mock
+  provider: ollama
+
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 1200
+
+  # Caching (reduces costs, improves reproducibility)
+  cache_enabled: true
+  cache_dir: ./var/llm_cache
+
+  # Provider-specific settings
+  # API keys should be set via environment variables, not here!
+  openai:
+    model: gpt-4o-mini
+    # api_key: (set OPENAI_API_KEY env var)
+
+  anthropic:
+    model: claude-3-5-sonnet-20241022
+    # api_key: (set ANTHROPIC_API_KEY env var)
+
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen2.5:32b
+    timeout: 600
+
+# =============================================================================
+# Search Configuration
+# =============================================================================
+search:
+  provider: tavily
+  max_results: 6
+  cache_enabled: true
+  cache_dir: ./var/search_cache
+
+  # Domain filtering (optional)
+  allowed_domains: []
+  blocked_domains: []
+
+  tavily:
+    search_depth: basic
+    # api_key: (set TAVILY_API_KEY env var)
+
+# =============================================================================
+# Agent Configuration
+# =============================================================================
+agents:
+  # Number of independent research agents
+  # Paper recommends 10, diminishing returns after ~5
+  num_agents: 3
+
+  # Maximum search/reason steps per agent
+  max_steps: 4
+
+  # Parallel execution
+  parallel_workers: 8
+
+# =============================================================================
+# Supervisor Configuration
+# =============================================================================
+supervisor:
+  enabled: true
+
+  # Maximum clarifying searches
+  max_queries: 3
+
+  # Only override ensemble if confidence is "high" (paper recommendation)
+  # Options: high, medium, low
+  confidence_threshold: high
+
+# =============================================================================
+# Debate Configuration (Experimental)
+# =============================================================================
+debate:
+  # Bull vs Bear debate mechanism
+  enabled: false
+  max_rounds: 3
+  consensus_threshold: 0.05
+
+# =============================================================================
+# Aggregation Configuration
+# =============================================================================
+aggregation:
+  # Method: mean, median, trimmed_mean, neyman, neyman_weighted
+  # Paper finding: simple mean often beats sophisticated methods
+  # Neyman accounts for agent correlation (useful with fewer agents)
+  method: mean
+
+  # For Neyman: assumed correlation between agents
+  # 0 = independent, 1 = identical
+  # Lower = more extremization
+  neyman_correlation: 0.5
+
+# =============================================================================
+# Calibration Configuration
+# =============================================================================
+calibration:
+  # Method: platt, logodds_extremize, none
+  method: platt
+
+  # Platt scaling parameters (√3 ≈ 1.732 per paper)
+  platt_a: 1.732
+  platt_d: 1.0
+
+  # Use model-specific calibration (Claude: 1.5, GPT-4o: 1.8)
+  use_model_specific: true
+
+# =============================================================================
+# Market Configuration
+# =============================================================================
+markets:
+  filters:
+    # Platforms: manifold, polymarket, metaculus, kalshi
+    platforms:
+      - kalshi
+      - manifold
+
+    # Optional filters
+    # min_volume: 100
+    # min_traders: 10
+    # categories: []
+    # title_contains: []
+    # title_excludes: []
+
+  # Credentials (use env vars for security)
+  credentials:
+    # manifold_api_key: (set MANIFOLD_API_KEY env var)
+    # metaculus_token: (set METACULUS_TOKEN env var)
+    # kalshi_api_key_id: (set KALSHI_API_KEY_ID env var)
+    # kalshi_private_key_path: (set KALSHI_PRIVATE_KEY_PATH env var)
+
+  # Limits
+  pull_limit: 200
+  forecast_limit: 20
+
+# =============================================================================
+# Backtesting Configuration
+# =============================================================================
+backtest:
+  enabled: false
+  # cutoff_date: "2024-01-15"  # Point-in-time date for evaluation
+  resolved_only: true
+
+# =============================================================================
+# Storage Configuration
+# =============================================================================
+storage:
+  database_url: sqlite:///./var/aia.db
+  output_dir: ./var/output
+
+# =============================================================================
+# Logging Configuration
+# =============================================================================
+logging:
+  level: INFO
+  format: console  # console or json
+  # file: ./var/aia.log
+
+# =============================================================================
+# Scheduler Configuration
+# =============================================================================
+scheduler:
+  enabled: false
+  pull_interval_minutes: 30
+  forecast_interval_minutes: 60
+  track_interval_minutes: 120
+
+# =============================================================================
+# Experimental Features
+# =============================================================================
+
+# Include market price in agent prompts
+# Paper shows 11% improvement but may introduce anchoring bias
+include_market_price_in_prompt: false

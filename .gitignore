@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment files (contain secrets)
+.env
+.env.local
+.env.*.local
+.claude/
+.workspace/
+.codex
+.mcp.json
+
+# Local archive of ancestor / reference codebases
+.archive/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Cache and data directories
+var/
+*.db
+
+# Local runner config (commit runner.example.toml; runner.toml is per-deploy)
+runner.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build artifacts
+*.zip
+repomix-output.xml
+code.xml
+dist/student-repo.zip

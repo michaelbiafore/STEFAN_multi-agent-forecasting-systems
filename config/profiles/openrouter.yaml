@@ -1,0 +1,58 @@
+# OpenRouter Profile
+# ==================
+# Routes through openrouter.ai's OpenAI-compatible gateway so we can switch
+# between DeepSeek, Claude, GPT, Gemini, etc. with one key by changing only
+# the model field. Useful for side-by-side evaluation runs.
+#
+# OpenRouter takes a small routing markup (~5%) over direct provider pricing,
+# so prefer config/profiles/deepseek.yaml for the production daily and use
+# this profile for eval / model A-B comparisons.
+#
+# Requires: OPENROUTER_API_KEY in .env
+#
+# Model slugs (verify current names at https://openrouter.ai/models):
+#   deepseek/deepseek-chat-v3.1     # general-purpose (cheap)
+#   deepseek/deepseek-r1            # reasoner (more expensive)
+#   anthropic/claude-sonnet-4.5
+#   openai/gpt-4o-mini
+#   google/gemini-2.5-pro
+
+llm:
+  provider: openai
+  temperature: 0.5
+  max_tokens: 1500
+  cache_enabled: true
+  openai:
+    base_url: https://openrouter.ai/api/v1
+    model: deepseek/deepseek-chat-v3.1
+    api_key: ${OPENROUTER_API_KEY}
+
+agents:
+  num_agents: 5
+  max_steps: 6
+  parallel_workers: 3
+
+supervisor:
+  enabled: true
+  max_queries: 2
+  confidence_threshold: high
+
+aggregation:
+  method: mean
+
+calibration:
+  method: none
+  use_model_specific: false
+
+search:
+  provider: exa
+  max_results: 5
+  cache_enabled: true
+  exa:
+    search_type: auto
+    use_highlights: true
+    highlights_max_characters: 4000
+
+logging:
+  level: INFO
+  format: console

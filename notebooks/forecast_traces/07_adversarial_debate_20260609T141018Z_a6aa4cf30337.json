@@ -1,0 +1,492 @@
+{
+  "notebook": "07_adversarial_debate",
+  "provider": "mock-model",
+  "question": {
+    "question": "Will the Federal Reserve hike rates in 2026?",
+    "description": "Resolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).",
+    "resolution_date": "2026-12-09",
+    "cutoff_date": "",
+    "current_market_price": 0.545,
+    "resolved_outcome": null
+  },
+  "params": {
+    "n_agents": 3,
+    "debate_rounds": 3,
+    "consensus_threshold": 0.05,
+    "max_steps": 5
+  },
+  "agents": [
+    {
+      "agent_id": "agent_0",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 658,
+        "output_tokens": 36,
+        "total_tokens": 694
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_1",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 658,
+        "output_tokens": 36,
+        "total_tokens": 694
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    },
+    {
+      "agent_id": "agent_2",
+      "p_yes": 0.6,
+      "rationale": "Mock default forecast",
+      "traces": [
+        {
+          "step": 1,
+          "action": "search",
+          "query": "latest evidence for this question",
+          "results": [
+            {
+              "title": "Analysis: Key factors for this event",
+              "url": "https://reuters.com/analysis/key-factors",
+              "snippet": "Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.",
+              "published": "2025-02-15",
+              "score": 0.95
+            },
+            {
+              "title": "Expert consensus on upcoming resolution",
+              "url": "https://wsj.com/expert-consensus",
+              "snippet": "Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.",
+              "published": "2025-02-18",
+              "score": 0.88
+            }
+          ],
+          "llm_raw": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "step": 2,
+          "action": "forecast",
+          "query": null,
+          "results": [],
+          "llm_raw": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}"
+        }
+      ],
+      "confidence": 0.6,
+      "sentiment": "neutral",
+      "key_findings": [],
+      "evidence_quality": "low",
+      "uncertainties": [],
+      "token_usage": {
+        "input_tokens": 658,
+        "output_tokens": 36,
+        "total_tokens": 694
+      },
+      "search_queries_made": 1,
+      "sources_consulted": 2
+    }
+  ],
+  "aggregation": {
+    "method": "neyman",
+    "raw_probability": 0.6,
+    "extremized_probability": 0.6369,
+    "extremization_factor": 1.3693,
+    "input_probabilities": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "input_weights": [],
+    "effective_n": 1.88
+  },
+  "debate": {
+    "rounds": [
+      {
+        "round_number": 1,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      },
+      {
+        "round_number": 2,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      },
+      {
+        "round_number": 3,
+        "bull_argument": "Mock bull case: positive evidence supports YES",
+        "bull_probability": 0.68,
+        "bear_argument": "Mock bear case: uncertainty warrants caution",
+        "bear_probability": 0.52,
+        "consensus_reached": false,
+        "bull_key_evidence": [
+          "Mock evidence point"
+        ],
+        "bear_key_evidence": [
+          "Mock risk factor"
+        ]
+      }
+    ],
+    "bull_final_probability": 0.68,
+    "bear_final_probability": 0.52,
+    "consensus_reached": false,
+    "early_termination": false,
+    "token_usage": {
+      "input_tokens": 1632,
+      "output_tokens": 162,
+      "total_tokens": 1794
+    }
+  },
+  "supervisor": null,
+  "final_probability": 0.62583,
+  "final_confidence": null,
+  "llm_calls": [
+    {
+      "seq": 0,
+      "label": "agent_0",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 266,
+      "output_tokens": 16,
+      "total_tokens": 282,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 1,
+      "label": "agent_0",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 392,
+      "output_tokens": 20,
+      "total_tokens": 412,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 2,
+      "label": "agent_1",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 266,
+      "output_tokens": 16,
+      "total_tokens": 282,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 3,
+      "label": "agent_1",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 392,
+      "output_tokens": 20,
+      "total_tokens": 412,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 4,
+      "label": "agent_2",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        }
+      ],
+      "response": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}",
+      "input_tokens": 266,
+      "output_tokens": 16,
+      "total_tokens": 282,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 5,
+      "label": "agent_2",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a forecasting agent in a multi-agent forecasting system.\n\nYour job:\n1) Gather evidence by issuing web/news search queries when needed.\n2) Then produce a binary probability forecast for the question.\n\nYou must follow the action schema exactly and output valid JSON only.\nYou must not browse prediction market prices unless they are explicitly provided."
+        },
+        {
+          "role": "user",
+          "content": "QUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nMARKET CONTEXT:\nResolves YES if the upper bound of the federal funds target rate is increased at any point between January 1, 2026 and the Fed's December 2026 meeting (scheduled December 8-9, 2026).\n\nMARKET IMPLIED PROBABILITY (p_yes):\n0.545\n\nNEXT ACTION SCHEMA (output JSON only):\nIf you need more info:\n{\"action\":\"search\",\"query\":\"...\"}\nIf you are ready to forecast:\n{\"action\":\"forecast\",\"p_yes\":0.XX,\"rationale\":\"short explanation grounded in evidence and base rates\"}\n\nPick exactly one action."
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"search\", \"query\": \"latest evidence for this question\"}"
+        },
+        {
+          "role": "tool",
+          "content": "SEARCH RESULTS:\n1. Analysis: Key factors for this event\n   URL: https://reuters.com/analysis/key-factors\n   Multiple indicators suggest moderate probability. Historical base rates and recent developments point to a balanced outlook.\n   Published: 2025-02-15\n\n2. Expert consensus on upcoming resolution\n   URL: https://wsj.com/expert-consensus\n   Analysts remain divided. Bull case centers on momentum; bear case on structural headwinds and valuation concerns.\n   Published: 2025-02-18\n"
+        }
+      ],
+      "response": "{\"action\": \"forecast\", \"p_yes\": 0.6, \"rationale\": \"Mock default forecast\", \"confidence\": 0.6}",
+      "input_tokens": 392,
+      "output_tokens": 20,
+      "total_tokens": 412,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 6,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\n\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 224,
+      "output_tokens": 28,
+      "total_tokens": 252,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 7,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 284,
+      "output_tokens": 26,
+      "total_tokens": 310,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 8,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBEAR'S PREVIOUS ARGUMENT:\nMock bear case: uncertainty warrants caution\nBear's probability: 0.5200\n\nYou must directly address the Bear's points and explain why the probability should be higher.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 278,
+      "output_tokens": 28,
+      "total_tokens": 306,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 9,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 284,
+      "output_tokens": 26,
+      "total_tokens": 310,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 10,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BULL debater in a structured forecasting debate.\n\nYour role is to argue for a HIGHER probability of YES for the question below.\nYou must present the strongest possible case for YES, backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBEAR'S PREVIOUS ARGUMENT:\nMock bear case: uncertainty warrants caution\nBear's probability: 0.5200\n\nYou must directly address the Bear's points and explain why the probability should be higher.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a higher probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bull case: positive evidence supports YES\", \"p_yes\": 0.68, \"key_evidence\": [\"Mock evidence point\"]}",
+      "input_tokens": 278,
+      "output_tokens": 28,
+      "total_tokens": 306,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    },
+    {
+      "seq": 11,
+      "label": "debate",
+      "model": "mock-model",
+      "json_mode": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "You are the BEAR debater in a structured forecasting debate.\n\nYour role is to argue for a LOWER probability of YES for the question below.\nYou must present the strongest possible case for NO (or lower probability), backed by evidence.\n\nQUESTION:\nWill the Federal Reserve hike rates in 2026?\n\nAGENT SUMMARIES:\nAgent: agent_0\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_1\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\n---\n\nAgent: agent_2\nProbability (p_yes): 0.60\nConfidence: 0.60\nRationale: Mock default forecast\n\nCURRENT AGGREGATE PROBABILITY: 0.6369\n\nBULL'S ARGUMENT:\nMock bull case: positive evidence supports YES\nBull's probability: 0.6800\n\nYou must directly address the Bull's points and explain why the probability should be lower.\n\nOutput JSON only:\n{\"argument\": \"Your strongest case for a lower probability of YES\", \"p_yes\": 0.XX, \"key_evidence\": [\"evidence point 1\", \"evidence point 2\", \"evidence point 3\"]}"
+        }
+      ],
+      "response": "{\"argument\": \"Mock bear case: uncertainty warrants caution\", \"p_yes\": 0.52, \"key_evidence\": [\"Mock risk factor\"]}",
+      "input_tokens": 284,
+      "output_tokens": 26,
+      "total_tokens": 310,
+      "timestamp": "2026-06-09T14:10:17+00:00"
+    }
+  ],
+  "notes": "Bull/bear debate on the pinned contested question.",
+  "created_at": "2026-06-09T14:10:18+00:00",
+  "run_id": "a6aa4cf30337"
+}

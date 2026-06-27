@@ -1,0 +1,76 @@
+# Workshop Profile
+# ================
+# The profile used in the 1-day Maven workshop (Building Multi-Agent
+# Forecasting Systems). Tuned for laptop speed and live-lab pacing, not
+# accuracy: 3 agents, short search loops, simple mean aggregation.
+#
+# THREE WAYS TO RUN IT
+#
+# 1. Guaranteed floor — no keys, no network, deterministic (always works):
+#      uv run aia forecast --profile workshop \
+#        --override llm.provider=mock --override search.provider=none --limit 3
+#
+# 2. Live local (Ollama, cost-free) — the default below. Needs a small
+#    model pulled ahead of time:
+#      ollama serve && ollama pull qwen3:8b
+#      uv run aia forecast --profile workshop --limit 3
+#    qwen3:8b is ~5GB and runs on Apple Silicon with 16GB+. think is OFF
+#    for speed (the 32b local profile leaves it on for distribution math;
+#    we don't need that at workshop fidelity).
+#
+# 3. Live hosted (frontier model via OpenRouter) — one key, any model,
+#    no local hardware. Swap the model slug to taste (DeepSeek, GLM,
+#    Claude, GPT). Requires OPENROUTER_API_KEY in .env:
+#      uv run aia forecast --profile workshop \
+#        --override llm.provider=openai \
+#        --override llm.openai.base_url=https://openrouter.ai/api/v1 \
+#        --override llm.openai.model=z-ai/glm-4.6 \
+#        --override llm.openai.api_key='${OPENROUTER_API_KEY}'
+#    (or just `--profile openrouter`, which sets the same thing.)
+#
+# Agent count is a visible ablation knob, not a fixed truth — the paper
+# runs M=10; we run 3 so a lab loop finishes in minutes.
+
+llm:
+  provider: ollama
+  temperature: 0.5
+  max_tokens: 1500
+  cache_enabled: true
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen3:8b   # small + fast; pull ahead of time. Upgrade to
+                      # qwen3:14b/32b if the laptop has the headroom.
+    timeout: 600      # 10 min/agent ceiling; small model should finish
+                      # well under this at max_steps=4.
+    think: false      # OFF for live speed; turn on only for the 32b local
+                      # profile where distribution math needs it.
+
+agents:
+  num_agents: 3       # laptop-friendly; the ablation in Segment 3 changes this
+  max_steps: 4        # short search loop keeps a live lab inside its time box
+  parallel_workers: 3
+
+supervisor:
+  enabled: true
+  max_queries: 1      # one clarifying pass; Segment 3 toggles this off
+  confidence_threshold: high
+
+aggregation:
+  method: mean        # "simple averaging is a strong baseline" — the teaching point
+
+calibration:
+  method: platt       # so Segment 4 has something to toggle on/off
+  use_model_specific: false
+
+search:
+  provider: exa       # override to `none` for the guaranteed floor
+  max_results: 4
+  cache_enabled: true
+  exa:
+    search_type: auto
+    use_highlights: true
+    highlights_max_characters: 4000
+
+logging:
+  level: INFO
+  format: console

@@ -1,0 +1,12 @@
+# Workshop notebooks — run in mock mode with no API keys.
+# Notebooks ship with committed outputs for reading; install these to re-execute.
+jupyter
+numpy
+polars
+matplotlib
+httpx
+# Optional, only for live (non-mock) runs:
+# anthropic   # ANTHROPIC_API_KEY
+# openai      # OPENAI_API_KEY / DeepSeek via OpenAI-compatible base URL
+# tavily-python  # TAVILY_API_KEY (web search)
+python-dotenv>=1.0.0

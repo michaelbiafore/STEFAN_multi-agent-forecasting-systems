@@ -1,0 +1,14 @@
+[
+  {
+    "id": "abc123",
+    "question": "Will example happen by 2030?",
+    "description": "Resolves YES if it happens.",
+    "url": "https://manifold.markets/example",
+    "outcomeType": "BINARY",
+    "probability": 0.42,
+    "isResolved": false,
+    "isClosed": false,
+    "createdTime": 1700000000000,
+    "closeTime": 1900000000000
+  }
+]

@@ -1,0 +1,81 @@
+# Demo Markets Configuration
+# ==========================
+# Curated list of markets for the ML4T website demo.
+#
+# Selection criteria:
+# - High volume/liquidity
+# - Clear resolution criteria
+# - Diverse topics (economics, politics, tech)
+# - Not overly memetic/manipulation-prone
+#
+# Usage:
+#   uv run aia publish --markets config/demo_markets.yaml --output ./public
+
+markets:
+  # =============================================================================
+  # Kalshi - Economics (Fed Rate Decisions)
+  # =============================================================================
+  # KXFED series: "Will the upper bound of the federal funds rate be above X%
+  # following the Fed's Apr 28, 2027 meeting?"
+
+  - platform: kalshi
+    market_id: KXFED-27APR-T3.00
+    category: economics
+    description: "Fed funds rate above 3.00% by April 2027"
+
+  - platform: kalshi
+    market_id: KXFED-27APR-T3.25
+    category: economics
+    description: "Fed funds rate above 3.25% by April 2027"
+
+  - platform: kalshi
+    market_id: KXFED-27APR-T3.50
+    category: economics
+    description: "Fed funds rate above 3.50% by April 2027"
+
+  - platform: kalshi
+    market_id: KXFED-27APR-T3.75
+    category: economics
+    description: "Fed funds rate above 3.75% by April 2027"
+
+  - platform: kalshi
+    market_id: KXFED-27APR-T4.00
+    category: economics
+    description: "Fed funds rate above 4.00% by April 2027"
+
+  # =============================================================================
+  # Manifold - Tech/AI/Politics
+  # =============================================================================
+  # Note: Get current market IDs from: uv run aia markets --platform manifold
+
+  - platform: manifold
+    market_id: QOn2lOUhzR
+    category: economics
+    description: "S&P 500 crosses 7500 before it crosses 6500 again?"
+
+  # =============================================================================
+  # Polymarket - High Volume (optional)
+  # =============================================================================
+  # Note: Get current market IDs from: uv run aia markets --platform polymarket
+  # Polymarket markets tend to be political/current events
+
+# =============================================================================
+# Configuration
+# =============================================================================
+
+settings:
+  # Update frequency overrides (optional)
+  default_interval_hours: 12
+
+  # Categories to include in feed
+  categories:
+    - economics
+    - politics
+    - technology
+    - world
+
+  # Minimum volume threshold (platform-specific)
+  min_volume:
+    kalshi: 100
+    polymarket: 10000
+    manifold: 1000

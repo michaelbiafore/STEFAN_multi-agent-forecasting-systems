@@ -1,0 +1,11 @@
+{
+  "results": [
+    {
+      "id": 9999,
+      "title": "Will example happen by 2030?",
+      "status": "open",
+      "community_prediction": { "full": 0.33 },
+      "close_time": "2029-12-31T00:00:00Z"
+    }
+  ]
+}
